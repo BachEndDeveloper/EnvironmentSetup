@@ -19,8 +19,8 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt SHARE_HISTORY
 
-# Completions (fpath must be set before compinit)
-fpath=($HOME/.docker/completions $fpath)
+# Completions (fpath must be set before compinit). OrbStack puts ~/.orbstack/bin on PATH and adds
+# its docker/orb completions through the line it writes into ~/.zprofile on first launch.
 autoload -Uz compinit
 compinit
 

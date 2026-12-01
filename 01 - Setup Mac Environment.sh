@@ -54,6 +54,22 @@ if ! brew bundle --upgrade --file="Brewfile"; then
 	echo "WARNING: brew bundle reported failures (see above) - continuing." >&2
 fi
 
+# --- Container runtime: OrbStack (cask in the Brewfile) ---
+# Docker engine only and kept lightweight: Kubernetes off, memory capped at 8 GiB (a ceiling,
+# not a reservation) and published ports reachable only from this Mac. First launch of
+# OrbStack.app runs its onboarding (admin prompt for the docker.sock and CLI links); the
+# settings take effect after `orb stop` / the next start. Free for personal use only.
+if command -v orb >/dev/null 2>&1; then
+	if ! { orb config set k8s.enable false &&
+		orb config set memory_mib 8192 &&
+		orb config set docker.expose_ports_to_lan false &&
+		orb config set machines.expose_ports_to_lan false; }; then
+		echo "WARNING: could not apply OrbStack settings - open OrbStack once, then re-run this script." >&2
+	fi
+else
+	echo "WARNING: orb not found (OrbStack comes from the Brewfile) - skipping container runtime settings." >&2
+fi
+
 # --- Languages & runtimes ---
 
 # Node via nvm, defaulting to LTS (.zshrc loads nvm; install nvm here if missing).

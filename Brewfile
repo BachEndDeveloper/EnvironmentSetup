@@ -53,6 +53,7 @@ cask "datagrip"
 cask "ghostty"
 cask "supacode"            # terminal coding agents command center (Pi/Claude/Codex surfaces)
 cask "fork"
+cask "orbstack"           # container runtime: Docker engine only (replaces Podman); setup script applies its settings
 cask "commander-one"
 cask "rectangle-pro"
 cask "alt-tab"

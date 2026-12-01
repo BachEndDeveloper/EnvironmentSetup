@@ -163,6 +163,13 @@ the Windows installer — install it manually from the Monaspace releases or via
 - **VS Code:** settings copied to `~/Library/Application Support/Code/User/settings.json`.
 - **Shell:** zsh config in `Zsh/`, Oh My Posh theme in `OhMyPosh/`. The `.zshrc` uses
   `bat`, `fzf`, `fd` and `zoxide`, which the setup script installs.
+- **Containers:** [OrbStack](https://orbstack.dev) (Brewfile cask) is the container runtime,
+  replacing Podman. Only its Docker engine is used: the setup script turns Kubernetes off, caps
+  memory at 8 GiB (a ceiling, not a reservation) and keeps published ports local to this Mac via
+  `orb config set`. Open OrbStack once after install to finish onboarding (admin prompt for
+  `/var/run/docker.sock` and the CLI links); it then adds its PATH line to `~/.zprofile`. Use the
+  plain `docker` / `docker compose` CLI. OrbStack is free for personal use only; commercial use
+  needs a paid licence.
 - **Neovim:** the script installs Neovim + ripgrep and restores my
   [LazyVim](https://www.lazyvim.org/) config from `nvim/` into `~/.config/nvim`, then runs
   `:Lazy sync` to install the **latest** LazyVim plus every plugin/extra the config declares (not
